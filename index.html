@@ -209,7 +209,8 @@
     padding:28px 32px 80px;
   }
   .table-scroll{
-    overflow-x:auto;
+    overflow:auto;
+    max-height:74vh;
     border:1px solid var(--rule);
     background:#fff;
   }
@@ -220,7 +221,7 @@
   }
   thead th{
     position:sticky;
-    top:var(--controls-h, 65px);
+    top:0;
     background:var(--navy);
     color:#C9D2DE;
     text-align:left;
@@ -385,7 +386,7 @@
 
 <header class="masthead">
   <div class="masthead-inner">
-    <div class="eyebrow">Scotsman Insider</div>
+    <div class="eyebrow">Scotsman Insider · Data Franchise</div>
     <h1 class="title">Scotland Export <em>100</em></h1>
     <p class="dek">Scotland's fastest-growing exporters, ranked by year-on-year export sales growth. Search by company or location, sort any column.</p>
     <div class="stat-row" id="statRow"></div>
@@ -596,20 +597,8 @@ document.getElementById('clearBtn').addEventListener('click', () => {
   render();
 });
 
-function updateStickyOffset(){
-  const bar = document.querySelector('.controls-bar');
-  if(bar){
-    document.documentElement.style.setProperty('--controls-h', bar.offsetHeight + 'px');
-  }
-}
-
 renderStats();
 render();
-updateStickyOffset();
-window.addEventListener('resize', updateStickyOffset);
-window.addEventListener('load', updateStickyOffset);
-// re-check shortly after fonts/webfonts settle, since that can change bar height
-setTimeout(updateStickyOffset, 300);
 </script>
 </body>
 </html>
