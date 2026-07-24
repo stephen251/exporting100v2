@@ -220,7 +220,7 @@
   }
   thead th{
     position:sticky;
-    top:65px;
+    top:var(--controls-h, 65px);
     background:var(--navy);
     color:#C9D2DE;
     text-align:left;
@@ -273,7 +273,8 @@
   td.company{
     font-weight:600;
     color:var(--navy);
-    max-width:260px;
+    max-width:230px;
+    line-height:1.3;
   }
   td.location{
     color:var(--ink-soft);
@@ -595,8 +596,20 @@ document.getElementById('clearBtn').addEventListener('click', () => {
   render();
 });
 
+function updateStickyOffset(){
+  const bar = document.querySelector('.controls-bar');
+  if(bar){
+    document.documentElement.style.setProperty('--controls-h', bar.offsetHeight + 'px');
+  }
+}
+
 renderStats();
 render();
+updateStickyOffset();
+window.addEventListener('resize', updateStickyOffset);
+window.addEventListener('load', updateStickyOffset);
+// re-check shortly after fonts/webfonts settle, since that can change bar height
+setTimeout(updateStickyOffset, 300);
 </script>
 </body>
 </html>
