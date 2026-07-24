@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scotland Export 100 — Scotsman Insider</title>
+<meta name="description" content="Scotland's top 100 exporters ranked by export sales growth. Searchable, sortable data from Scotsman Insider.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F2136;
+    --navy-2:#16304C;
+    --parchment:#F5F1E7;
+    --parchment-2:#EDE6D6;
+    --ink:#1B2430;
+    --ink-soft:#5B6472;
+    --brass:#B08A3E;
+    --brass-light:#D8B96A;
+    --growth-up:#3E6B52;
+    --growth-up-bg:#DCE7DE;
+    --growth-down:#9C4632;
+    --growth-down-bg:#EDDAD2;
+    --rule:#D8CFB8;
+    --rule-dark:#2A3F58;
+    --radius:2px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+
+  /* ===== HERO / MASTHEAD ===== */
+  .masthead{
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(216,185,106,0.14), transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+    color:var(--parchment);
+    padding:56px 32px 44px;
+    position:relative;
+    overflow:hidden;
+  }
+  .masthead::after{
+    content:"";
+    position:absolute;
+    inset:auto 0 0 0;
+    height:3px;
+    background:linear-gradient(90deg, transparent, var(--brass-light), transparent);
+  }
+  .masthead-inner{
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--brass-light);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--brass-light);
+    display:inline-block;
+  }
+  h1.title{
+    font-family:'Source Serif 4', serif;
+    font-weight:700;
+    font-size:clamp(38px, 6vw, 64px);
+    line-height:0.98;
+    margin:0 0 14px;
+    letter-spacing:-0.01em;
+  }
+  h1.title em{
+    font-style:normal;
+    color:var(--brass-light);
+  }
+  .dek{
+    font-size:16px;
+    line-height:1.55;
+    max-width:620px;
+    color:#C9D2DE;
+    margin:0 0 32px;
+  }
+  .stat-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    border-top:1px solid rgba(216,185,106,0.28);
+    margin-top:8px;
+  }
+  .stat{
+    padding:16px 28px 4px 0;
+    margin-right:28px;
+    border-right:1px solid rgba(216,185,106,0.22);
+  }
+  .stat:last-child{border-right:none;}
+  .stat-num{
+    font-family:'Source Serif 4', serif;
+    font-size:26px;
+    font-weight:600;
+    color:#fff;
+    display:block;
+    line-height:1.1;
+  }
+  .stat-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:#8DA0B8;
+  }
+
+  /* ===== CONTROLS ===== */
+  .controls-bar{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:var(--parchment);
+    border-bottom:1px solid var(--rule);
+    box-shadow:0 2px 8px rgba(15,33,54,0.04);
+  }
+  .controls-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:16px 32px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .search-wrap{
+    position:relative;
+    flex:1 1 320px;
+    min-width:240px;
+  }
+  .search-wrap svg{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    opacity:0.45;
+    pointer-events:none;
+  }
+  #search{
+    width:100%;
+    padding:12px 14px 12px 40px;
+    border:1px solid var(--rule);
+    background:#fff;
+    border-radius:var(--radius);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:15px;
+    color:var(--ink);
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  #search:focus{
+    border-color:var(--brass);
+    box-shadow:0 0 0 3px rgba(176,138,62,0.15);
+  }
+  #search::placeholder{color:#9AA2AE;}
+
+  .result-count{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .result-count strong{color:var(--navy); font-weight:600;}
+
+  .clear-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    background:none;
+    border:1px solid var(--rule);
+    color:var(--ink-soft);
+    padding:9px 14px;
+    border-radius:var(--radius);
+    cursor:pointer;
+    transition:all .15s ease;
+    white-space:nowrap;
+  }
+  .clear-btn:hover{border-color:var(--navy); color:var(--navy);}
+  .clear-btn:focus-visible, button:focus-visible, th button:focus-visible{
+    outline:2px solid var(--brass); outline-offset:2px;
+  }
+
+  /* ===== TABLE ===== */
+  .table-section{
+    max-width:1180px;
+    margin:0 auto;
+    padding:28px 32px 80px;
+  }
+  .table-scroll{
+    overflow-x:auto;
+    border:1px solid var(--rule);
+    background:#fff;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:920px;
+  }
+  thead th{
+    position:sticky;
+    top:65px;
+    background:var(--navy);
+    color:#C9D2DE;
+    text-align:left;
+    padding:0;
+    z-index:10;
+    border-bottom:2px solid var(--brass);
+  }
+  thead th button{
+    all:unset;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    width:100%;
+    box-sizing:border-box;
+    padding:13px 16px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.07em;
+    text-transform:uppercase;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  thead th button:hover{color:#fff;}
+  thead th .arrow{
+    font-size:10px;
+    opacity:0;
+    transition:opacity .12s ease;
+    color:var(--brass-light);
+  }
+  thead th.active .arrow{opacity:1;}
+  thead th.num-col button{justify-content:flex-end;}
+  th.rank-col{width:56px;}
+
+  tbody tr{
+    border-bottom:1px solid var(--rule);
+    transition:background-color .1s ease;
+  }
+  tbody tr:hover{background:var(--parchment-2);}
+  tbody tr:last-child{border-bottom:none;}
+  td{
+    padding:13px 16px;
+    font-size:14px;
+    vertical-align:middle;
+  }
+  td.rank{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--ink-soft);
+    font-size:13px;
+  }
+  td.company{
+    font-weight:600;
+    color:var(--navy);
+    max-width:260px;
+  }
+  td.location{
+    color:var(--ink-soft);
+    font-size:13.5px;
+  }
+  td.num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13.5px;
+    text-align:right;
+    font-variant-numeric:tabular-nums;
+    color:var(--ink);
+    white-space:nowrap;
+  }
+  td.year-end{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    text-align:right;
+  }
+
+  /* growth bar — signature element */
+  .growth-cell{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:190px;
+  }
+  .growth-track{
+    position:relative;
+    flex:1;
+    height:16px;
+    background:var(--parchment-2);
+    border-radius:1px;
+  }
+  .growth-zero{
+    position:absolute;
+    left:50%;
+    top:-2px;
+    bottom:-2px;
+    width:1px;
+    background:var(--rule);
+  }
+  .growth-fill{
+    position:absolute;
+    top:2px;
+    bottom:2px;
+    border-radius:1px;
+  }
+  .growth-fill.pos{background:var(--growth-up); left:50%;}
+  .growth-fill.neg{background:var(--growth-down); right:50%;}
+  .growth-value{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    font-weight:600;
+    width:64px;
+    text-align:right;
+    font-variant-numeric:tabular-nums;
+  }
+  .growth-value.pos{color:var(--growth-up);}
+  .growth-value.neg{color:var(--growth-down);}
+
+  .no-results{
+    padding:60px 20px;
+    text-align:center;
+    color:var(--ink-soft);
+  }
+  .no-results .big{
+    font-family:'Source Serif 4', serif;
+    font-size:22px;
+    color:var(--navy);
+    display:block;
+    margin-bottom:6px;
+  }
+
+  mark{
+    background:rgba(216,185,106,0.45);
+    color:inherit;
+    border-radius:1px;
+    padding:0 1px;
+  }
+
+  footer{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px 48px;
+    color:var(--ink-soft);
+    font-size:12.5px;
+    font-family:'IBM Plex Mono', monospace;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  @media (max-width: 640px){
+    .masthead{padding:40px 20px 32px;}
+    .controls-inner{padding:14px 20px;}
+    .table-section{padding:20px 12px 60px;}
+    .stat{padding-right:18px; margin-right:18px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">Scotsman Insider · Data Franchise</div>
+    <h1 class="title">Scotland Export <em>100</em></h1>
+    <p class="dek">Scotland's fastest-growing exporters, ranked by year-on-year export sales growth. Search by company or location, sort any column.</p>
+    <div class="stat-row" id="statRow"></div>
+  </div>
+</header>
+
+<div class="controls-bar">
+  <div class="controls-inner">
+    <div class="search-wrap">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#5B6472" stroke-width="1.4"/><path d="M11.5 11.5L14.5 14.5" stroke="#5B6472" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <input id="search" type="text" placeholder="Search company or location…" autocomplete="off">
+    </div>
+    <span class="result-count" id="resultCount"></span>
+    <button class="clear-btn" id="clearBtn">Reset</button>
+  </div>
+</div>
+
+<main class="table-section">
+  <div class="table-scroll">
+    <table id="dataTable">
+      <thead>
+        <tr id="headerRow"></tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+    <div class="no-results" id="noResults" style="display:none;">
+      <span class="big">No matches</span>
+      No companies match that search. Try a different name or location.
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>Scotsman Insider — Scotland Export 100</span>
+  <span>Financial data per latest filed accounts. Figures in £m unless stated.</span>
+</footer>
+
+<script>
+const DATA = [{"rank":1,"company":"ENOVATE SYSTEMS LIMITED","location":"Aberdeen","growth":117.56,"exportSales":172.5,"turnover":238.7,"pretax":37.9,"employees":513,"yearEnd":"Dec 24"},{"rank":2,"company":"CURRIE INTERNATIONAL HOLDINGS LIMITED","location":"Dumfries","growth":112.82,"exportSales":21.7,"turnover":71.5,"pretax":-0.3,"employees":377,"yearEnd":"Jun 25"},{"rank":3,"company":"BALMORAL COMTEC LIMITED","location":"Aberdeen","growth":110.24,"exportSales":135.9,"turnover":142.0,"pretax":34.4,"employees":388,"yearEnd":"Mar 25"},{"rank":4,"company":"RETRONIX LTD.","location":"Edinburgh","growth":106.19,"exportSales":13.7,"turnover":16.0,"pretax":-0.6,"employees":86,"yearEnd":"Aug 25"},{"rank":5,"company":"PACSON LIMITED","location":"Dundee","growth":101.76,"exportSales":11.4,"turnover":13.8,"pretax":1.1,"employees":87,"yearEnd":"Sep 24"},{"rank":6,"company":"ONESUBSEA OPERATIONS LIMITED","location":"Aberdeen","growth":98.83,"exportSales":24.7,"turnover":27.3,"pretax":0.8,"employees":176,"yearEnd":"Dec 24"},{"rank":7,"company":"INTERFLEX SCOTLAND LIMITED","location":"Dalkeith","growth":92.16,"exportSales":2.1,"turnover":57.9,"pretax":3.4,"employees":223,"yearEnd":"Mar 25"},{"rank":8,"company":"KEYCRAFT LTD","location":"Peterhead","growth":82.87,"exportSales":4.8,"turnover":15.1,"pretax":0.5,"employees":60,"yearEnd":"Dec 24"},{"rank":9,"company":"CAKE DECOR LTD","location":"Glasgow","growth":81.8,"exportSales":1.9,"turnover":20.5,"pretax":2.4,"employees":112,"yearEnd":"Dec 24"},{"rank":10,"company":"ROVOP HOLDINGS LIMITED","location":"Westhill","growth":79.98,"exportSales":54.4,"turnover":68.7,"pretax":5.4,"employees":354,"yearEnd":"Dec 24"},{"rank":11,"company":"CELLO ELECTRONICS (UK) LTD.","location":"Hamilton","growth":71.69,"exportSales":1.8,"turnover":17.1,"pretax":1.4,"employees":8,"yearEnd":"Mar 25"},{"rank":12,"company":"KAMES FISH FARMING LIMITED","location":"Oban","growth":70.56,"exportSales":6.9,"turnover":14.8,"pretax":-1.7,"employees":58,"yearEnd":"Jan 25"},{"rank":13,"company":"SINOMINE SPECIALTY FLUIDS LIMITED","location":"Aberdeen","growth":69.49,"exportSales":70.9,"turnover":70.9,"pretax":49.0,"employees":59,"yearEnd":"Dec 24"},{"rank":14,"company":"JOSEPH ROBERTSON (ABERDEEN) LIMITED","location":"Aberdeen","growth":68.04,"exportSales":1.1,"turnover":41.4,"pretax":0.8,"employees":272,"yearEnd":"Dec 24"},{"rank":15,"company":"WHITTAKER GROUP LIMITED","location":"Aberdeen","growth":62.51,"exportSales":2.0,"turnover":13.7,"pretax":-1.7,"employees":141,"yearEnd":"Dec 24"},{"rank":16,"company":"DEEPOCEAN SUBSEA SERVICES LIMITED","location":"Aberdeen","growth":58.92,"exportSales":198.4,"turnover":198.4,"pretax":23.5,"employees":295,"yearEnd":"Dec 24"},{"rank":17,"company":"GLOBAL PORT SERVICES (SCOTLAND) LIMITED","location":"Inverness","growth":55.25,"exportSales":19.4,"turnover":79.8,"pretax":8.4,"employees":212,"yearEnd":"Mar 25"},{"rank":18,"company":"EUROSTAMPA UK LTD","location":"Edinburgh","growth":54.76,"exportSales":2.9,"turnover":27.6,"pretax":0.1,"employees":200,"yearEnd":"Dec 24"},{"rank":19,"company":"MISSILES & SPACE BATTERIES LIMITED","location":"Coatbridge","growth":52.04,"exportSales":11.5,"turnover":23.1,"pretax":5.6,"employees":134,"yearEnd":"Dec 24"},{"rank":20,"company":"L & N (SCOTLAND) LIMITED","location":"Aberdeen","growth":49.14,"exportSales":3.7,"turnover":15.7,"pretax":0.1,"employees":50,"yearEnd":"Mar 25"},{"rank":21,"company":"CHEMRING ENERGETICS UK LIMITED","location":"Stevenston","growth":46.21,"exportSales":30.9,"turnover":60.7,"pretax":13.1,"employees":372,"yearEnd":"Oct 25"},{"rank":22,"company":"AGGREKO UK LIMITED","location":"Dumbarton","growth":45.04,"exportSales":73.6,"turnover":194.4,"pretax":178.3,"employees":678,"yearEnd":"Dec 24"},{"rank":23,"company":"NORTHEAST NUTRITION SCOTLAND LIMITED","location":"Glasgow","growth":42.22,"exportSales":6.8,"turnover":91.5,"pretax":0.1,"employees":29,"yearEnd":"Dec 24"},{"rank":24,"company":"WHISKY AUCTIONEER LIMITED","location":"Perth","growth":39.98,"exportSales":3.3,"turnover":10.2,"pretax":1.6,"employees":58,"yearEnd":"Mar 25"},{"rank":25,"company":"SYMBIOSIS PHARMACEUTICAL SERVICES LIMITED","location":"Stirling","growth":36.13,"exportSales":18.1,"turnover":19.3,"pretax":4.2,"employees":134,"yearEnd":"Dec 24"},{"rank":26,"company":"STRATHBERRY LIMITED","location":"Edinburgh","growth":36.09,"exportSales":25.7,"turnover":36.1,"pretax":5.3,"employees":96,"yearEnd":"Apr 25"},{"rank":27,"company":"JAMES HOWDEN & COMPANY LIMITED","location":"Renfrew","growth":34.06,"exportSales":83.5,"turnover":99.8,"pretax":24.4,"employees":482,"yearEnd":"Dec 24"},{"rank":28,"company":"MACPHIE LIMITED","location":"Stonehaven","growth":33.88,"exportSales":22.0,"turnover":82.1,"pretax":6.0,"employees":283,"yearEnd":"Mar 25"},{"rank":29,"company":"GL DAMECK LIMITED","location":"Blairgowrie","growth":29.71,"exportSales":13.0,"turnover":25.9,"pretax":1.1,"employees":38,"yearEnd":"Jan 25"},{"rank":30,"company":"HARPERCOLLINS PUBLISHERS LIMITED","location":"Glasgow","growth":27.0,"exportSales":118.2,"turnover":289.7,"pretax":36.8,"employees":1053,"yearEnd":"Jun 25"},{"rank":31,"company":"NETHERTON TRACTORS LIMITED","location":"Forfar","growth":26.73,"exportSales":3.5,"turnover":53.4,"pretax":1.5,"employees":92,"yearEnd":"Jun 25"},{"rank":32,"company":"PREMIER HYTEMP LIMITED","location":"Kirknewton","growth":26.1,"exportSales":10.6,"turnover":11.3,"pretax":1.4,"employees":17,"yearEnd":"Sep 24"},{"rank":33,"company":"JOHN GORDON & SON LIMITED","location":"Nairn","growth":26.09,"exportSales":1.4,"turnover":26.8,"pretax":1.5,"employees":88,"yearEnd":"Jun 25"},{"rank":34,"company":"MILLERS OF SPEYSIDE LIMITED","location":"Grantown-On-Spey","growth":26.02,"exportSales":3.8,"turnover":21.9,"pretax":-0.1,"employees":33,"yearEnd":"Jan 25"},{"rank":35,"company":"MUNRO HEALTHCARE GROUP LIMITED","location":"Glasgow","growth":25.81,"exportSales":75.5,"turnover":78.6,"pretax":1.6,"employees":75,"yearEnd":"Mar 25"},{"rank":36,"company":"EDESIX LIMITED","location":"Edinburgh","growth":24.78,"exportSales":25.6,"turnover":36.4,"pretax":13.2,"employees":0,"yearEnd":"Dec 24"},{"rank":37,"company":"A.VOGEL LIMITED","location":"Irvine","growth":24.47,"exportSales":2.2,"turnover":12.3,"pretax":0.1,"employees":70,"yearEnd":"Dec 25"},{"rank":38,"company":"CALEDONIAN HERITABLE LIMITED","location":"Edinburgh","growth":24.06,"exportSales":1.4,"turnover":62.7,"pretax":12.8,"employees":1002,"yearEnd":"Oct 24"},{"rank":39,"company":"IMENCO UK LIMITED","location":"Aberdeen","growth":23.75,"exportSales":12.8,"turnover":17.3,"pretax":0.8,"employees":115,"yearEnd":"Dec 24"},{"rank":40,"company":"CARRIER RENTAL SYSTEMS (UK) LIMITED","location":"Livingston","growth":23.19,"exportSales":1.1,"turnover":53.5,"pretax":8.0,"employees":220,"yearEnd":"Dec 24"},{"rank":41,"company":"SCOTT & FYFE LIMITED","location":"Tayport","growth":22.42,"exportSales":19.7,"turnover":21.0,"pretax":2.3,"employees":94,"yearEnd":"Dec 25"},{"rank":42,"company":"UNIQUE SYSTEM (UK) LIMITED","location":"Aberdeen","growth":22.36,"exportSales":17.3,"turnover":23.3,"pretax":6.8,"employees":38,"yearEnd":"Dec 24"},{"rank":43,"company":"E & O LABORATORIES LIMITED","location":"Bonnybridge","growth":22.17,"exportSales":2.2,"turnover":15.5,"pretax":3.2,"employees":115,"yearEnd":"May 25"},{"rank":44,"company":"AQUATIC ENGINEERING & CONSTRUCTION LIMITED","location":"Banff","growth":20.98,"exportSales":11.5,"turnover":11.5,"pretax":0.0,"employees":66,"yearEnd":"Dec 24"},{"rank":45,"company":"COHERENT SCOTLAND LIMITED","location":"Glasgow","growth":20.64,"exportSales":74.4,"turnover":74.4,"pretax":4.6,"employees":239,"yearEnd":"Jun 25"},{"rank":46,"company":"SPEYSIDE COOPERAGE LIMITED","location":"Aberlour","growth":19.68,"exportSales":6.1,"turnover":45.2,"pretax":2.1,"employees":142,"yearEnd":"Apr 25"},{"rank":47,"company":"COOKE AQUACULTURE UK HOLDINGS LIMITED","location":"Glasgow","growth":18.42,"exportSales":155.9,"turnover":233.1,"pretax":15.4,"employees":400,"yearEnd":"Dec 24"},{"rank":48,"company":"MCANDREW LIMITED","location":"Glasgow","growth":17.44,"exportSales":17.4,"turnover":27.6,"pretax":6.2,"employees":122,"yearEnd":"Dec 24"},{"rank":49,"company":"BAKKAFROST SCOTLAND LIMITED","location":"Edinburgh","growth":17.4,"exportSales":162.4,"turnover":237.1,"pretax":-23.8,"employees":488,"yearEnd":"Dec 24"},{"rank":50,"company":"HIGHLAND SPRING LIMITED","location":"Auchterarder","growth":17.25,"exportSales":3.0,"turnover":148.2,"pretax":7.6,"employees":423,"yearEnd":"Dec 24"},{"rank":51,"company":"CHIVAS BROTHERS LIMITED","location":"Dumbarton","growth":16.65,"exportSales":78.8,"turnover":749.1,"pretax":353.7,"employees":1543,"yearEnd":"Jun 25"},{"rank":52,"company":"DARCHEM ENGINEERING LIMITED","location":"Edinburgh","growth":16.36,"exportSales":30.5,"turnover":93.0,"pretax":-38.8,"employees":775,"yearEnd":"Sep 24"},{"rank":53,"company":"OH POLLY LTD","location":"Glasgow","growth":16.3,"exportSales":28.8,"turnover":68.1,"pretax":10.5,"employees":333,"yearEnd":"Apr 25"},{"rank":54,"company":"SCOBIE AND JUNOR (HOLDINGS) LIMITED","location":"Glasgow","growth":15.04,"exportSales":3.5,"turnover":36.9,"pretax":0.1,"employees":156,"yearEnd":"Jun 25"},{"rank":55,"company":"HYALTECH LTD.","location":"Livingston","growth":13.4,"exportSales":15.4,"turnover":15.4,"pretax":-0.8,"employees":81,"yearEnd":"Sep 25"},{"rank":56,"company":"FRONTLINE SAFETY (UK) LIMITED","location":"Glasgow","growth":13.14,"exportSales":1.2,"turnover":13.2,"pretax":1.3,"employees":30,"yearEnd":"Dec 24"},{"rank":57,"company":"TURNER AVIATION LIMITED","location":"Glasgow","growth":13.03,"exportSales":15.2,"turnover":17.6,"pretax":5.6,"employees":54,"yearEnd":"Mar 25"},{"rank":58,"company":"R.M. EASDALE & COMPANY LIMITED","location":"Glasgow","growth":12.58,"exportSales":48.0,"turnover":76.6,"pretax":0.9,"employees":51,"yearEnd":"Dec 24"},{"rank":59,"company":"MARITIME CRAFT SERVICES (CLYDE) LIMITED","location":"Largs","growth":12.56,"exportSales":15.7,"turnover":21.1,"pretax":3.8,"employees":66,"yearEnd":"Oct 25"},{"rank":60,"company":"SMITH & MCLAURIN HOLDINGS LIMITED","location":"Johnstone","growth":12.21,"exportSales":9.4,"turnover":21.0,"pretax":0.6,"employees":75,"yearEnd":"Nov 24"},{"rank":61,"company":"ROBERT CULLEN HOLDINGS LIMITED","location":"Glasgow","growth":12.1,"exportSales":3.1,"turnover":28.7,"pretax":6.0,"employees":165,"yearEnd":"Dec 24"},{"rank":62,"company":"DSF REFRACTORIES & MINERALS LIMITED","location":"Edinburgh","growth":12.02,"exportSales":19.9,"turnover":26.8,"pretax":2.3,"employees":137,"yearEnd":"May 25"},{"rank":63,"company":"WEST COAST SEA PRODUCTS LIMITED","location":"Kirkcudbright","growth":11.58,"exportSales":9.8,"turnover":13.5,"pretax":0.6,"employees":111,"yearEnd":"Apr 25"},{"rank":64,"company":"WITHERBY PUBLISHING GROUP LIMITED","location":"Edinburgh","growth":11.42,"exportSales":12.1,"turnover":14.6,"pretax":0.0,"employees":49,"yearEnd":"May 24"},{"rank":65,"company":"GUALA CLOSURES U.K. LIMITED","location":"Glasgow","growth":11.08,"exportSales":8.7,"turnover":77.2,"pretax":0.3,"employees":229,"yearEnd":"Dec 24"},{"rank":66,"company":"WORLDWIDE OILFIELD MACHINE (U.K.) LIMITED","location":"Aberdeen","growth":9.86,"exportSales":7.8,"turnover":15.8,"pretax":1.7,"employees":56,"yearEnd":"Dec 24"},{"rank":67,"company":"ARCHER (UK) LIMITED","location":"Aberdeen","growth":9.57,"exportSales":28.0,"turnover":126.2,"pretax":-1.0,"employees":488,"yearEnd":"Dec 25"},{"rank":68,"company":"TELEDYNE GAS MEASUREMENT INSTRUMENTS LIMITED","location":"Renfrew","growth":8.88,"exportSales":11.6,"turnover":18.6,"pretax":4.6,"employees":84,"yearEnd":"Dec 24"},{"rank":69,"company":"PURE MALT PRODUCTS LIMITED","location":"Haddington","growth":8.84,"exportSales":15.2,"turnover":19.5,"pretax":1.9,"employees":87,"yearEnd":"Mar 25"},{"rank":70,"company":"MACTAGGART, SCOTT & COMPANY LIMITED","location":"Loanhead","growth":7.52,"exportSales":17.1,"turnover":51.7,"pretax":-3.8,"employees":415,"yearEnd":"Apr 25"},{"rank":71,"company":"GLEN GRANT LIMITED","location":"Aberlour","growth":7.45,"exportSales":46.3,"turnover":159.3,"pretax":-40.9,"employees":153,"yearEnd":"Dec 25"},{"rank":72,"company":"DEVRO (SCOTLAND) LIMITED","location":"Glasgow","growth":6.86,"exportSales":47.3,"turnover":47.3,"pretax":6.5,"employees":316,"yearEnd":"Dec 24"},{"rank":73,"company":"TRITECH INTERNATIONAL LIMITED","location":"Westhill","growth":5.8,"exportSales":10.8,"turnover":17.0,"pretax":3.2,"employees":72,"yearEnd":"Dec 25"},{"rank":74,"company":"QUIN GLOBAL HOLDINGS LTD","location":"Perth","growth":5.74,"exportSales":11.4,"turnover":20.2,"pretax":2.5,"employees":69,"yearEnd":"Dec 24"},{"rank":75,"company":"SMITH ANDERSON GROUP LIMITED","location":"Kirkcaldy","growth":5.36,"exportSales":7.8,"turnover":40.1,"pretax":1.8,"employees":245,"yearEnd":"Sep 25"},{"rank":76,"company":"NAIRN'S OATCAKES LTD.","location":"Edinburgh","growth":4.93,"exportSales":6.4,"turnover":50.6,"pretax":5.2,"employees":238,"yearEnd":"May 25"},{"rank":77,"company":"ALEXANDER ROSS HOLDINGS LIMITED","location":"Falkirk","growth":4.86,"exportSales":3.7,"turnover":28.4,"pretax":1.7,"employees":156,"yearEnd":"Dec 24"},{"rank":78,"company":"RESERVOIR GROUP LIMITED","location":"Glasgow","growth":4.58,"exportSales":33.4,"turnover":33.4,"pretax":3.7,"employees":162,"yearEnd":"Dec 24"},{"rank":79,"company":"SHAW EUROPE LIMITED","location":"Glasgow","growth":4.11,"exportSales":13.1,"turnover":37.9,"pretax":0.7,"employees":184,"yearEnd":"Dec 24"},{"rank":80,"company":"LIGHTBODY OF HAMILTON LIMITED","location":"Hamilton","growth":3.98,"exportSales":23.5,"turnover":97.0,"pretax":8.5,"employees":845,"yearEnd":"Jun 25"},{"rank":81,"company":"JOHN MCGAVIGAN LIMITED","location":"Glasgow","growth":3.81,"exportSales":16.9,"turnover":19.2,"pretax":0.5,"employees":172,"yearEnd":"Dec 25"},{"rank":82,"company":"HALSPAN LIMITED","location":"Bo'Ness","growth":3.81,"exportSales":10.0,"turnover":20.3,"pretax":1.7,"employees":30,"yearEnd":"Jan 25"},{"rank":83,"company":"GARRETT MOTION UK LIMITED","location":"Edinburgh","growth":3.61,"exportSales":11.1,"turnover":11.1,"pretax":0.7,"employees":106,"yearEnd":"Dec 24"},{"rank":84,"company":"ETHOSENERGY (GBR) LIMITED","location":"Aberdeen","growth":2.99,"exportSales":17.1,"turnover":33.8,"pretax":2.6,"employees":159,"yearEnd":"Dec 24"},{"rank":85,"company":"ARGENTA DUNDEE LIMITED","location":"Glasgow","growth":2.78,"exportSales":20.7,"turnover":20.7,"pretax":2.5,"employees":121,"yearEnd":"Dec 24"},{"rank":86,"company":"TULLIS RUSSELL GROUP LIMITED","location":"Edinburgh","growth":2.73,"exportSales":31.3,"turnover":38.9,"pretax":1.8,"employees":207,"yearEnd":"Mar 25"},{"rank":87,"company":"CIRRUS LOGIC INTERNATIONAL (UK) LTD","location":"Edinburgh","growth":2.66,"exportSales":1497.5,"turnover":1497.5,"pretax":93.2,"employees":144,"yearEnd":"Mar 26"},{"rank":88,"company":"PG PAPER COMPANY LTD.","location":"Kilmacolm","growth":2.07,"exportSales":62.4,"turnover":64.6,"pretax":1.0,"employees":30,"yearEnd":"Mar 25"},{"rank":89,"company":"OPITO GROUP LIMITED","location":"Aberdeen","growth":1.37,"exportSales":8.5,"turnover":16.9,"pretax":-0.0,"employees":267,"yearEnd":"Dec 24"},{"rank":90,"company":"CANDLE SHACK HOLDINGS LIMITED","location":"Falkirk","growth":-2.15,"exportSales":4.5,"turnover":12.4,"pretax":-0.8,"employees":65,"yearEnd":"Jul 25"},{"rank":91,"company":"BIORELIANCE LTD.","location":"Aberdeen","growth":-3.14,"exportSales":167.8,"turnover":167.8,"pretax":43.0,"employees":741,"yearEnd":"Dec 25"},{"rank":92,"company":"DATAMARS AGRI UK LTD","location":"Selkirk","growth":-8.6,"exportSales":1.1,"turnover":16.1,"pretax":0.3,"employees":72,"yearEnd":"Dec 25"},{"rank":93,"company":"RUBBERATKINS LIMITED","location":"Aberdeen","growth":-11.38,"exportSales":15.9,"turnover":18.1,"pretax":0.3,"employees":168,"yearEnd":"Sep 25"},{"rank":94,"company":"SEATEC UK LIMITED","location":"Glasgow","growth":-13.71,"exportSales":8.9,"turnover":41.6,"pretax":4.8,"employees":44,"yearEnd":"Dec 25"},{"rank":95,"company":"DAVID RITCHIE (IMPLEMENTS) LIMITED","location":"Forfar","growth":-16.81,"exportSales":5.3,"turnover":14.9,"pretax":0.2,"employees":123,"yearEnd":"May 25"},{"rank":96,"company":"SGS VITROLOGY LIMITED","location":"Clydebank","growth":-17.63,"exportSales":21.3,"turnover":23.4,"pretax":4.3,"employees":150,"yearEnd":"Dec 25"},{"rank":97,"company":"BLACKCRAIG WIND FARM (SCOTLAND) LIMITED","location":"Edinburgh","growth":-19.45,"exportSales":20.1,"turnover":20.2,"pretax":5.8,"employees":0,"yearEnd":"Dec 25"},{"rank":98,"company":"PROFESSIONAL BEAUTY SYSTEMS (HOLDINGS) LIMITED","location":"Renfrew","growth":-27.84,"exportSales":8.0,"turnover":60.8,"pretax":4.7,"employees":357,"yearEnd":"Sep 25"},{"rank":99,"company":"DOF SUBSEA UK LIMITED","location":"Aberdeen","growth":-38.69,"exportSales":91.7,"turnover":116.9,"pretax":18.6,"employees":190,"yearEnd":"Dec 25"},{"rank":100,"company":"SENTINEL OFFSHORE HOLDINGS LIMITED","location":"Aberdeen","growth":-100.0,"exportSales":null,"turnover":47.8,"pretax":3.0,"employees":26,"yearEnd":"Dec 25"}];
+
+const COLUMNS = [
+  {key:'rank', label:'Rank', type:'num', numCol:true},
+  {key:'company', label:'Company', type:'text'},
+  {key:'location', label:'Location', type:'text'},
+  {key:'growth', label:'Export Growth', type:'num', numCol:true},
+  {key:'exportSales', label:'Export Sales £m', type:'num', numCol:true},
+  {key:'turnover', label:'Turnover £m', type:'num', numCol:true},
+  {key:'pretax', label:'Pre-tax Profit £m', type:'num', numCol:true},
+  {key:'employees', label:'Employees', type:'num', numCol:true},
+  {key:'yearEnd', label:'Year End', type:'text', numCol:true}
+];
+
+let sortKey = 'rank';
+let sortDir = 1;
+let query = '';
+
+const maxAbsGrowth = Math.max(...DATA.map(d => Math.abs(d.growth)));
+
+function fmtNum(v, decimals){
+  if(v === null || v === undefined) return '—';
+  const opts = {minimumFractionDigits:decimals, maximumFractionDigits:decimals};
+  return v.toLocaleString('en-GB', opts);
+}
+function fmtMoney(v){
+  if(v === null || v === undefined) return '—';
+  return (v<0?'(':'') + '£' + fmtNum(Math.abs(v),1) + (v<0?')':'');
+}
+function fmtInt(v){
+  if(v === null || v === undefined) return '—';
+  return v.toLocaleString('en-GB');
+}
+
+function highlight(text, q){
+  if(!q) return escapeHtml(text);
+  const idx = text.toLowerCase().indexOf(q.toLowerCase());
+  if(idx === -1) return escapeHtml(text);
+  return escapeHtml(text.slice(0,idx)) + '<mark>' + escapeHtml(text.slice(idx, idx+q.length)) + '</mark>' + escapeHtml(text.slice(idx+q.length));
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderHeader(){
+  const row = document.getElementById('headerRow');
+  row.innerHTML = '';
+  COLUMNS.forEach(col => {
+    const th = document.createElement('th');
+    th.className = (col.numCol ? 'num-col ' : '') + (col.key === 'rank' ? 'rank-col ' : '') + (sortKey === col.key ? 'active' : '');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Sort by ' + col.label);
+    const arrow = sortKey === col.key ? (sortDir === 1 ? '▲' : '▼') : '▲';
+    btn.innerHTML = escapeHtml(col.label) + '<span class="arrow">' + arrow + '</span>';
+    btn.addEventListener('click', () => {
+      if(sortKey === col.key){ sortDir *= -1; }
+      else { sortKey = col.key; sortDir = (col.key === 'rank') ? 1 : -1; }
+      render();
+    });
+    th.appendChild(btn);
+    row.appendChild(th);
+  });
+}
+
+function getFiltered(){
+  if(!query) return DATA.slice();
+  const q = query.toLowerCase();
+  return DATA.filter(d => d.company.toLowerCase().includes(q) || d.location.toLowerCase().includes(q));
+}
+
+function render(){
+  renderHeader();
+  let rows = getFiltered();
+
+  rows.sort((a,b) => {
+    let av = a[sortKey], bv = b[sortKey];
+    if(av === null) av = -Infinity;
+    if(bv === null) bv = -Infinity;
+    if(typeof av === 'string') return av.localeCompare(bv) * sortDir;
+    return (av - bv) * sortDir;
+  });
+
+  const tbody = document.getElementById('tableBody');
+  const noResults = document.getElementById('noResults');
+  const table = document.getElementById('dataTable');
+
+  if(rows.length === 0){
+    tbody.innerHTML = '';
+    table.style.display = 'none';
+    noResults.style.display = 'block';
+  } else {
+    table.style.display = '';
+    noResults.style.display = 'none';
+    tbody.innerHTML = rows.map(d => {
+      const isPos = d.growth >= 0;
+      const pct = Math.min(Math.abs(d.growth) / maxAbsGrowth * 50, 50);
+      return `<tr>
+        <td class="rank">${d.rank}</td>
+        <td class="company">${highlight(titleCase(d.company), query)}</td>
+        <td class="location">${highlight(d.location, query)}</td>
+        <td class="num">
+          <div class="growth-cell">
+            <span class="growth-value ${isPos?'pos':'neg'}">${isPos?'+':''}${fmtNum(d.growth,1)}%</span>
+            <div class="growth-track">
+              <div class="growth-zero"></div>
+              <div class="growth-fill ${isPos?'pos':'neg'}" style="width:${pct}%;"></div>
+            </div>
+          </div>
+        </td>
+        <td class="num">${fmtMoney(d.exportSales)}</td>
+        <td class="num">${fmtMoney(d.turnover)}</td>
+        <td class="num">${fmtMoney(d.pretax)}</td>
+        <td class="num">${fmtInt(d.employees)}</td>
+        <td class="year-end">${d.yearEnd}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  document.getElementById('resultCount').innerHTML = query
+    ? `<strong>${rows.length}</strong> of ${DATA.length} companies`
+    : `<strong>${DATA.length}</strong> companies`;
+}
+
+const KEEP_UPPER = new Set(['UK','US','U.K.','U.S.','GBR','LDC','SGS','DOF']);
+const LOWER_WORDS = new Set(['of','and','the','on']);
+
+function titleCase(s){
+  // Company names arrive in ALL CAPS from Companies House — render in readable mixed case
+  return s.split(' ').map((word, i) => {
+    const bare = word.replace(/[().,]/g,'');
+    if(KEEP_UPPER.has(bare)) return word;
+    if(word === '&') return word;
+    const lower = word.toLowerCase();
+    const plain = bare.toLowerCase();
+    if(i > 0 && LOWER_WORDS.has(plain)) return lower;
+    // preserve punctuation position while capitalising first letter of each segment
+    return lower.replace(/(^|[\s.\-'])([a-z])/g, (m, p1, p2) => p1 + p2.toUpperCase());
+  }).join(' ');
+}
+
+function renderStats(){
+  const total = DATA.length;
+  const avgGrowth = DATA.reduce((s,d)=>s+d.growth,0)/total;
+  const totalExport = DATA.reduce((s,d)=>s + (d.exportSales||0), 0);
+  const topLocations = {};
+  DATA.forEach(d => topLocations[d.location] = (topLocations[d.location]||0)+1);
+  const topLoc = Object.entries(topLocations).sort((a,b)=>b[1]-a[1])[0];
+
+  const stats = [
+    {num: total, label:'Companies ranked'},
+    {num: `+${avgGrowth.toFixed(1)}%`, label:'Average export growth'},
+    {num: `£${Math.round(totalExport).toLocaleString('en-GB')}m`, label:'Combined export sales'},
+    {num: `${topLoc[0]} (${topLoc[1]})`, label:'Leading location'}
+  ];
+  document.getElementById('statRow').innerHTML = stats.map(s =>
+    `<div class="stat"><span class="stat-num">${s.num}</span><span class="stat-label">${s.label}</span></div>`
+  ).join('');
+}
+
+document.getElementById('search').addEventListener('input', (e) => {
+  query = e.target.value.trim();
+  render();
+});
+document.getElementById('clearBtn').addEventListener('click', () => {
+  query = '';
+  document.getElementById('search').value = '';
+  sortKey = 'rank';
+  sortDir = 1;
+  render();
+});
+
+renderStats();
+render();
+</script>
+</body>
+</html>
